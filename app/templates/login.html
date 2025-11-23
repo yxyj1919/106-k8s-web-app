@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section>
+  <h2>Log In</h2>
+  <form method="post" action="{{ url_for('auth.login_post') }}" class="form">
+    <label>Username</label>
+    <input type="text" name="username" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button type="submit" class="button primary">Log In</button>
+  </form>
+  <p style="margin-top:8px; font-size:12px; color:#666;">Tip: Create initial admin via env vars</p>
+  <p style="margin-top:8px; font-size:12px; color:#666;">ADMIN_INIT_USERNAME / ADMIN_INIT_PASSWORD</p>
+</section>
+{% endblock %}

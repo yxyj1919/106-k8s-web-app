@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ticketing-web
+  labels:
+    app: ticketing
+    tier: web
+spec:
+  type: ClusterIP
+  selector:
+    app: ticketing
+    tier: web
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8001

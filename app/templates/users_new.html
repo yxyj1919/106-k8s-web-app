@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section>
+  <h2>Create User (Admin)</h2>
+  <form method="post" action="{{ url_for('auth.users_create') }}" class="form">
+    <label>Username
+      <input type="text" name="username" required>
+    </label>
+    <label>Password
+      <input type="password" name="password" required>
+    </label>
+    <label>Role
+      <select name="role">
+        <option value="engineer">Engineer</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+    <button type="submit">Create</button>
+  </form>
+</section>
+{% endblock %}

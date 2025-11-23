@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<section>
+  <h2>Tickets</h2>
+  <form method="get" action="{{ url_for('tickets.list') }}" class="actions" style="margin-bottom:12px;">
+    <input type="text" name="q" value="{{ q }}" placeholder="Keyword..." style="flex:1;">
+    <button type="submit" class="button">Search</button>
+    <a href="{{ url_for('tickets.new') }}" class="button primary inline">New Ticket</a>
+  </form>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in tickets %}
+      <tr>
+        <td>{{ t.id }}</td>
+        <td><a href="{{ url_for('tickets.detail', ticket_id=t.id) }}">{{ t.title }}</a></td>
+        <td>{{ t.priority }}</td>
+        <td>{{ t.status }}</td>
+        <td>{{ t.created_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ticketing-db
+  labels:
+    app: ticketing
+    tier: db
+spec:
+  type: ClusterIP
+  selector:
+    app: ticketing
+    tier: db
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432

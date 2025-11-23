@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<section>
+  <h2>{{ 'Edit Ticket' if ticket else 'New Ticket' }}</h2>
+  <form method="post" action="{{ ticket and url_for('tickets.update', ticket_id=ticket.id) or url_for('tickets.create') }}" class="form">
+    <label>Title</label>
+    <input type="text" name="title" value="{{ ticket and ticket.title or '' }}" required>
+
+    <label>Description</label>
+    <textarea name="description" rows="6">{{ ticket and ticket.description or '' }}</textarea>
+
+    <label>Priority</label>
+    <select name="priority">
+      {% set p = ticket and ticket.priority or 'normal' %}
+      <option value="low" {{ 'selected' if p=='low' else '' }}>Low</option>
+      <option value="normal" {{ 'selected' if p=='normal' else '' }}>Normal</option>
+      <option value="high" {{ 'selected' if p=='high' else '' }}>High</option>
+    </select>
+
+    {% if ticket %}
+    <label>Status</label>
+    <select name="status">
+      {% set s = ticket.status %}
+      <option value="open" {{ 'selected' if s=='open' else '' }}>Open</option>
+      <option value="in_progress" {{ 'selected' if s=='in_progress' else '' }}>In Progress</option>
+      <option value="closed" {{ 'selected' if s=='closed' else '' }}>Closed</option>
+    </select>
+    {% endif %}
+
+    <button type="submit" class="button primary">{{ ticket and 'Update' or 'Create' }}</button>
+  </form>
+</section>
+{% endblock %}

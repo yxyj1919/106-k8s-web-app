@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section>
+  <h2>Ticket Detail #{{ ticket.id }}</h2>
+  <p><strong>Title:</strong> {{ ticket.title }}</p>
+  <p><strong>Description:</strong><br>{{ ticket.description or '(None)' }}</p>
+  <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+  <p><strong>Status:</strong> {{ ticket.status }}</p>
+  <p><strong>Created By:</strong> {{ ticket.creator and ticket.creator.username or ticket.creator_id }}</p>
+  <p><strong>Assigned To:</strong> {{ ticket.assignee and ticket.assignee.username or ticket.assignee_id }}</p>
+  <p><strong>Created At:</strong> {{ ticket.created_at }}</p>
+  <p><strong>Updated At:</strong> {{ ticket.updated_at }}</p>
+
+  <div class="actions" style="margin-top:12px;">
+    <a href="{{ url_for('tickets.edit', ticket_id=ticket.id) }}" class="button">Edit</a>
+    <form method="post" action="{{ url_for('tickets.delete', ticket_id=ticket.id) }}" onsubmit="return confirm('Confirm delete this ticket?');">
+      <button type="submit" class="button">Delete</button>
+    </form>
+    <a href="{{ url_for('tickets.list') }}" class="button">Back to List</a>
+  </div>
+</section>
+{% endblock %}

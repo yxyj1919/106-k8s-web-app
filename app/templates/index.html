@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Home · Ticketing System{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h2>Welcome to the Ticketing System</h2>
+    <p>Built with Flask + Jinja2, providing minimal login and ticket management.</p>
+    <p class="muted">Current Web Pod: <strong>{{ pod_name }}</strong></p>
+  </section>
+
+  <section class="next-steps">
+    <h3>Next Steps</h3>
+    <ul>
+      <li>Refine permissions and validation; improve form UX.</li>
+      <li>For persistence and replicas, switch to PostgreSQL and enable PVC.</li>
+    </ul>
+  </section>
+{% endblock %}

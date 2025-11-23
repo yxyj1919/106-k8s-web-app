@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Ticketing System{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="brand">Ticketing System</h1>
+        <div class="pod">Pod: <span class="pod-name">{{ pod_name }}</span></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="nav">
+        <a href="/tickets/">Tickets</a>
+        <a href="/tickets/new">New Ticket</a>
+        <span class="spacer"></span>
+        {% if session.get('role') == 'admin' %}
+        <a href="/users/new">Create User</a>
+        {% endif %}
+        {% if session.get('user_id') %}
+          <form method="post" action="/auth/logout" style="display:inline;">
+            <button type="submit" class="button">Log Out</button>
+          </form>
+        {% else %}
+          <a href="/auth/login" class="button">Log In</a>
+        {% endif %}
+      </nav>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="flash {{ category }}">{{ message }}</li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">&copy; {{ 2025 }} Ticketing System</div>
+    </footer>
+  </body>
+</html>
